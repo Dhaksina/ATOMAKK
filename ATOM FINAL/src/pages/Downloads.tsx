@@ -1,10 +1,17 @@
 import React, { useState } from 'react';
+import { useSeo } from '../seo/useSeo';
 import { Download, FileText, CheckCircle2, Cpu, Laptop, HardDriveDownload, BookOpen } from 'lucide-react';
 import { GlassCard } from '../components/GlassCard';
 import { useApp } from '../context/AppContext';
 import { initialCatalogItems } from '../db/mockData';
 
 export const Downloads: React.FC = () => {
+  useSeo({
+    title: 'Datasheets, Catalogues & Manuals Download | ATOMAKK',
+    description: 'Download ATOMAKK product datasheets, catalogues, user manuals and software for dry block calibrators, pressure comparators, process calibrators, data loggers and flow meters.',
+    path: '/downloads',
+    keywords: 'calibration instrument datasheet download, ATOMAKK catalogue, dry block calibrator datasheet',
+  });
   const { catalogItems } = useApp();
   const [downloadingId, setDownloadingId] = useState<string | null>(null);
 

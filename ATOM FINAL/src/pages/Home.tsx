@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from 'react';
+import { useSeo, productAlt } from '../seo/useSeo';
 import { Link, useLocation } from 'react-router-dom';
 import { 
   ArrowRight, ShieldCheck, Award, Zap, Users, Factory, Headset, 
   MapPin, CheckCircle2, ChevronRight, Download, Thermometer,
-  Gauge, Cpu, Database, Activity
+  Gauge, Cpu, Database, Activity, Scale
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { GlassCard } from '../components/GlassCard';
@@ -45,6 +46,12 @@ const AnimatedCounter: React.FC<{ target: number; suffix?: string; label: string
 };
 
 export const Home: React.FC = () => {
+  useSeo({
+    title: 'Calibration Instrument Manufacturer in Chennai, India | ATOMAKK',
+    description: 'ATOMAKK manufactures precision calibration instruments in Chennai, India: dry block temperature calibrators, pressure comparators, multifunction process calibrators, temperature data loggers and clamp-on ultrasonic flow meters. Request a quote.',
+    path: '/',
+    keywords: 'calibration instrument manufacturer Chennai, dry block calibrator manufacturer India, pressure comparator manufacturer India, ATOMAKK',
+  });
   const { products, categories } = useApp();
   const location = useLocation();
 
@@ -79,6 +86,8 @@ export const Home: React.FC = () => {
       case 'process': return <Cpu className={`${sizeClass} text-red-500`} />;
       case 'Database':
       case 'logger': return <Database className={`${sizeClass} text-purple-500`} />;
+      case 'Scale':
+      case 'mass-weights': return <Scale className={`${sizeClass} text-amber-500`} />;
       default: return <Activity className={`${sizeClass} text-teal-500`} />;
     }
   };
@@ -185,7 +194,7 @@ export const Home: React.FC = () => {
 
               {/* Counter Grid */}
               <div className="grid grid-cols-2 gap-4">
-                <AnimatedCounter target={100} suffix="+" label="Premium Products" />
+                <AnimatedCounter target={20} suffix="+" label="Premium Products" />
                 <AnimatedCounter target={500} suffix="+" label="Satisfied Clients" />
                 <AnimatedCounter target={15} suffix="+" label="Industries Served" />
                 <AnimatedCounter target={24} suffix="/7" label="Technical Support" />
@@ -365,7 +374,7 @@ export const Home: React.FC = () => {
               to="/products"
               className="px-6 py-3 rounded-xl bg-slate-100 dark:bg-slate-850 hover:bg-orange-500 hover:text-white text-slate-800 dark:text-white text-sm font-bold flex items-center space-x-1.5 transition-all self-start md:self-auto"
             >
-              <span>View All 14 Products</span>
+              <span>View All 20 Products</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -382,7 +391,7 @@ export const Home: React.FC = () => {
                     {p.image.startsWith('/') && (
                       <img 
                         src={p.image} 
-                        alt={p.name} 
+                        alt={productAlt(p.name, p.category)} 
                         className="absolute right-0 bottom-0 h-[85%] w-auto object-contain pointer-events-none z-0 select-none animate-product-3d" 
                       />
                     )}

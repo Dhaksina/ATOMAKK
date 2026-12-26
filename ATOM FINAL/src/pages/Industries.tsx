@@ -1,4 +1,5 @@
 import React from 'react';
+import { useSeo } from '../seo/useSeo';
 import { 
   Flame, Zap, Pill, Factory, Car, FlaskConical, Apple, Beaker, Wind, Droplet, 
   ChevronRight, ArrowRight, ShieldCheck
@@ -7,6 +8,12 @@ import { GlassCard } from '../components/GlassCard';
 import { industries } from '../db/mockData';
 
 export const Industries: React.FC = () => {
+  useSeo({
+    title: 'Calibration Instruments for Pharma, Power, Oil & Gas Industries | ATOMAKK',
+    description: 'ATOMAKK calibration instruments for pharmaceutical, oil and gas, power, cement, automotive, food, HVAC, laboratory and water treatment industries across India.',
+    path: '/industries',
+    keywords: 'calibration instruments pharma industry, industrial calibration equipment India, ATOMAKK industries',
+  });
   const getIndustryIcon = (iconName: string, sizeClass = "w-6 h-6") => {
     switch (iconName) {
       case 'Pill': return <Pill className={`${sizeClass} text-emerald-500`} />;

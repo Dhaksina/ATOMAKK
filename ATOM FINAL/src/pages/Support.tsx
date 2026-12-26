@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useSeo } from '../seo/useSeo';
 import { 
   ShieldCheck, AlertTriangle, FileText, CheckCircle2, ChevronDown, 
   HelpCircle, ClipboardCheck, ArrowRight, ShieldAlert, Key
@@ -7,6 +8,12 @@ import { useApp } from '../context/AppContext';
 import { GlassCard } from '../components/GlassCard';
 
 export const Support: React.FC = () => {
+  useSeo({
+    title: 'Product Support, Warranty & Certificate Verification | ATOMAKK',
+    description: 'ATOMAKK product support: warranty registration, calibration certificate verification, manuals and technical help for calibration instruments.',
+    path: '/support',
+    keywords: 'ATOMAKK support, calibration certificate verification, warranty registration',
+  });
   const { verifyCertificate } = useApp();
 
   // Verification State

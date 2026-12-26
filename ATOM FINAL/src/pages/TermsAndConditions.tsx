@@ -1,6 +1,12 @@
 import React from 'react';
+import { useSeo } from '../seo/useSeo';
 
 export const TermsAndConditions: React.FC = () => {
+  useSeo({
+    title: 'Terms & Conditions | ATOMAKK',
+    description: 'Terms and conditions for ATOMAKK India products, quotations, RFQs and website use.',
+    path: '/terms',
+  });
   return (
     <div className="min-h-screen pt-28 pb-20 bg-slate-50 dark:bg-dark-bg">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 bg-white dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800/50 rounded-3xl p-8 shadow-2xl space-y-6">

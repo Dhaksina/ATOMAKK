@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
+import { productAlt } from '../seo/useSeo';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { 
   Menu, X, ChevronDown, Sun, Moon, Scale, Search, 
-  ShoppingCart, Shield, Trash2, ArrowRight, Activity,
+  ShoppingCart, Trash2, ArrowRight, Activity,
   Thermometer, Gauge, Cpu, Database, Layers, Zap
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
@@ -67,6 +68,7 @@ export const Navbar: React.FC = () => {
       case 'Gauge': return <Gauge className="w-5 h-5 text-orange-500" />;
       case 'Cpu': return <Cpu className="w-5 h-5 text-red-500" />;
       case 'Database': return <Database className="w-5 h-5 text-purple-500" />;
+      case 'Scale': return <Scale className="w-5 h-5 text-amber-500" />;
       case 'Layers': return <Layers className="w-5 h-5 text-indigo-500" />;
       case 'Zap': return <Zap className="w-5 h-5 text-amber-500" />;
       default: return <Activity className="w-5 h-5 text-teal-500" />;
@@ -218,15 +220,6 @@ export const Navbar: React.FC = () => {
               >
                 {darkMode ? <Sun className="w-5 h-5 text-amber-400" /> : <Moon className="w-5 h-5" />}
               </button>
-
-              {/* Security Shield Icon to quickly open Admin login portal */}
-              <Link 
-                to="/admin" 
-                className="p-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-850 hover:text-blue-500 transition-all"
-                title="Admin Dashboard"
-              >
-                <Shield className="w-5 h-5" />
-              </Link>
 
               {/* Mobile Burger Menu Icon */}
               <button 
@@ -439,7 +432,7 @@ export const Navbar: React.FC = () => {
                       {/* Simulating product thumbnail */}
                       <div className={`w-12 h-12 rounded-lg bg-gradient-to-br ${p.image.startsWith('/') ? 'from-blue-950 to-slate-900' : p.image} flex items-center justify-center p-0.5 text-white font-extrabold text-[9px] text-center relative overflow-hidden`}>
                         {p.image.startsWith('/') ? (
-                          <img src={p.image} alt={p.name} className="w-full h-full object-contain pointer-events-none z-0 select-none" />
+                          <img src={p.image} alt={productAlt(p.name, p.category)} className="w-full h-full object-contain pointer-events-none z-0 select-none" />
                         ) : (
                           p.id.split('-').slice(0, 2).join(' ').toUpperCase()
                         )}

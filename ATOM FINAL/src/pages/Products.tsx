@@ -8,6 +8,7 @@ import {
 import { useApp } from '../context/AppContext';
 import { Product } from '../db/mockData';
 import { GlassCard } from '../components/GlassCard';
+import { useSeo, CATEGORY_SEO, productAlt } from '../seo/useSeo';
 
 export const Products: React.FC = () => {
   const { 
@@ -35,6 +36,20 @@ export const Products: React.FC = () => {
     setSelectedCategory(queryParams.get('category') || 'all');
     setSearchQuery(queryParams.get('search') || '');
   }, [location.search]);
+
+  // Per-category SEO (unique title/description/canonical per category)
+  const categorySeo = CATEGORY_SEO[selectedCategory];
+  useSeo(categorySeo ? {
+    title: categorySeo.title,
+    description: categorySeo.description,
+    keywords: categorySeo.keywords,
+    path: `/products?category=${selectedCategory}`,
+  } : {
+    title: 'Calibration Instruments Catalogue | Dry Block, Pressure & Process Calibrators | ATOMAKK',
+    description: 'Browse ATOMAKK calibration instruments manufactured in Chennai, India: dry block temperature calibrators, pressure comparators and pumps, multifunction process calibrators, temperature data loggers and clamp-on ultrasonic flow meters. Request a quote.',
+    keywords: 'calibration instruments catalogue, dry block calibrator, pressure comparator, process calibrator, ultrasonic flow meter, data logger, ATOMAKK',
+    path: '/products',
+  });
 
   // Filter products logic
   const filteredProducts = products.filter(p => {
@@ -276,7 +291,7 @@ export const Products: React.FC = () => {
           <div className="relative z-10 max-w-2xl space-y-4">
             <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">Instrumentation Directory</h1>
             <p className="text-sm text-slate-400 leading-relaxed">
-              Explore 14 industrial temperature block calibrators, pneumatic/hydraulic hand pumps, electrical multi-testers, heat loggers, and clamp flow loops.
+              Explore 20 industrial temperature block calibrators, pneumatic/hydraulic hand pumps, electrical multi-testers, heat loggers, and clamp flow loops.
             </p>
           </div>
         </div>
@@ -429,7 +444,7 @@ export const Products: React.FC = () => {
                         {(p.photo || (p.image && (p.image.startsWith('/') || p.image.startsWith('http')))) && (
                           <img 
                             src={p.photo || p.image} 
-                            alt={p.name} 
+                            alt={productAlt(p.name, p.category)} 
                             className="absolute right-0 bottom-0 h-[85%] max-w-[50%] object-contain pointer-events-none z-10 select-none animate-product-3d" 
                           />
                         )}

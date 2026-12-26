@@ -98,12 +98,6 @@ export const Footer: React.FC = () => {
                   <span>Dealer Locator</span>
                 </Link>
               </li>
-              <li>
-                <Link to="/admin" className="hover:text-white hover:translate-x-1.5 transition-all inline-flex items-center space-x-1 group">
-                  <Shield className="w-3.5 h-3.5 text-slate-600 group-hover:text-orange-500" />
-                  <span>Admin Console</span>
-                </Link>
-              </li>
             </ul>
           </div>
         </div>

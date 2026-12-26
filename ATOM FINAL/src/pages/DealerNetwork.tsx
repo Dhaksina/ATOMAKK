@@ -1,8 +1,15 @@
 import React, { useState } from 'react';
+import { useSeo } from '../seo/useSeo';
 import { MapPin, Phone, Mail, Globe, Navigation, Award } from 'lucide-react';
 import { GlassCard } from '../components/GlassCard';
 
 export const DealerNetwork: React.FC = () => {
+  useSeo({
+    title: 'ATOMAKK Dealer Network in India',
+    description: 'Find ATOMAKK dealers and calibration instrument sales and support partners across India.',
+    path: '/dealer-network',
+    keywords: 'ATOMAKK dealers India, calibration instrument dealer',
+  });
   const [selectedZone, setSelectedZone] = useState<'all' | 'west' | 'north' | 'south' | 'east'>('all');
 
   const dealers = [

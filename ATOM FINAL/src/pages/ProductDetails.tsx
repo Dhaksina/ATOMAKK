@@ -8,6 +8,7 @@ import {
 import { useApp } from '../context/AppContext';
 import { GlassCard } from '../components/GlassCard';
 import { generateProductPDF } from '../utils/pdfGenerator';
+import { useSeo, SITE_URL, categoryLabel, productAlt } from '../seo/useSeo';
 
 export const ProductDetails: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -31,6 +32,43 @@ export const ProductDetails: React.FC = () => {
   useEffect(() => {
     setPhotoError(false);
   }, [id]);
+
+  // Per-product SEO + Product/Breadcrumb structured data
+  useSeo(product ? {
+    title: `${product.name} | ${categoryLabel(product.category)} | ATOMAKK India`,
+    description: `${product.shortDescription} ${product.name} by ATOMAKK, calibration instrument manufacturer in Chennai, India. Request price and quotation.`,
+    keywords: `${product.name}, ${categoryLabel(product.category).toLowerCase()}, calibration instrument manufacturer India, ATOMAKK`,
+    path: `/products/${product.id}`,
+    image: product.photo,
+    type: 'product',
+    jsonLd: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Product',
+        name: product.name,
+        description: product.shortDescription,
+        category: categoryLabel(product.category),
+        brand: { '@type': 'Brand', name: 'ATOMAKK' },
+        ...(product.photo ? { image: product.photo.startsWith('http') ? product.photo : `${SITE_URL}${product.photo}` } : {}),
+        url: `${SITE_URL}/products/${product.id}`,
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'Products', item: `${SITE_URL}/products` },
+          { '@type': 'ListItem', position: 3, name: categoryLabel(product.category), item: `${SITE_URL}/products?category=${product.category}` },
+          { '@type': 'ListItem', position: 4, name: product.name, item: `${SITE_URL}/products/${product.id}` },
+        ],
+      },
+    ],
+  } : {
+    title: 'Instrument Not Found | ATOMAKK',
+    description: 'The requested calibration instrument could not be found. Browse the ATOMAKK catalogue.',
+    path: `/products/${id ?? ''}`,
+    noIndex: true,
+  });
 
   if (!product) {
     return (
@@ -252,7 +290,7 @@ export const ProductDetails: React.FC = () => {
               {(product.photo || (product.image && (product.image.startsWith('/') || product.image.startsWith('http')))) && (
                 <img 
                   src={product.photo || product.image} 
-                  alt={product.name} 
+                  alt={productAlt(product.name, product.category)} 
                   className="absolute right-4 bottom-4 h-[75%] max-w-[50%] object-contain pointer-events-none z-10 select-none animate-product-3d" 
                 />
               )}
@@ -537,7 +575,7 @@ export const ProductDetails: React.FC = () => {
                   ) : (
                     <img 
                       src={product.photo} 
-                      alt={`${product.name} physical details`} 
+                      alt={`${productAlt(product.name, product.category)} - physical details`} 
                       onError={() => setPhotoError(true)}
                       className="w-full h-full object-contain pointer-events-none select-none animate-product-3d filter drop-shadow-[0_15px_30px_rgba(0,0,0,0.35)]" 
                     />
@@ -563,7 +601,7 @@ export const ProductDetails: React.FC = () => {
                       {p.image.startsWith('/') && (
                         <img 
                           src={p.image} 
-                          alt={p.name} 
+                          alt={productAlt(p.name, p.category)} 
                           className="absolute right-0 bottom-0 h-[85%] w-auto object-contain pointer-events-none z-0 select-none animate-product-3d" 
                         />
                       )}

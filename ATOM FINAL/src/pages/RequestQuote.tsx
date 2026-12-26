@@ -1,9 +1,16 @@
 import React, { useState, useEffect } from 'react';
+import { useSeo } from '../seo/useSeo';
 import { useLocation, useNavigate, Link } from 'react-router-dom';
 import { Send, CheckCircle2, ShoppingCart, HelpCircle, ArrowLeft } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 
 export const RequestQuote: React.FC = () => {
+  useSeo({
+    title: 'Request a Quote for Calibration Instruments | ATOMAKK',
+    description: 'Request price and quotation for ATOMAKK dry block calibrators, pressure comparators, process calibrators, temperature data loggers and ultrasonic flow meters.',
+    path: '/request-quote',
+    keywords: 'calibration instrument price India, request quote calibrator, dry block calibrator price',
+  });
   const { products, addQuoteRequest } = useApp();
   const location = useLocation();
   const navigate = useNavigate();
