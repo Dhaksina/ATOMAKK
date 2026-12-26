@@ -1,8 +1,15 @@
 import React, { useState } from 'react';
+import { useSeo } from '../seo/useSeo';
 import { Briefcase, MapPin, Send, CheckCircle2, User, Mail, Clipboard } from 'lucide-react';
 import { GlassCard } from '../components/GlassCard';
 
 export const Careers: React.FC = () => {
+  useSeo({
+    title: 'Careers at ATOMAKK India, Chennai',
+    description: 'Careers at ATOMAKK India, Chennai manufacturer of precision calibration and measurement instruments.',
+    path: '/careers',
+    keywords: 'ATOMAKK careers, calibration jobs Chennai',
+  });
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [role, setRole] = useState('Calibration Specialist');

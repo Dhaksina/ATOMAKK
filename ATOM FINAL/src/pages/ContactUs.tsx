@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useSeo } from '../seo/useSeo';
 import { 
   Mail, Phone, MapPin, Send, CheckCircle2, Globe, Clock,
   ArrowRight, PhoneCall, CheckCircle
@@ -7,6 +8,12 @@ import { useApp } from '../context/AppContext';
 import { GlassCard } from '../components/GlassCard';
 
 export const ContactUs: React.FC = () => {
+  useSeo({
+    title: 'Contact ATOMAKK Chennai | Calibration Instrument Enquiry',
+    description: 'Contact ATOMAKK India in Chromepet, Chennai for calibration instrument enquiries. Call or WhatsApp +91 97898 77567 or email atomakkindia@gmail.com.',
+    path: '/contact',
+    keywords: 'contact ATOMAKK, calibration instrument supplier Chennai, ATOMAKK phone WhatsApp',
+  });
   const { addContactInquiry } = useApp();
   
   const [name, setName] = useState('');

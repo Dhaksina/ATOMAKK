@@ -1,9 +1,16 @@
 import React from 'react';
+import { useSeo } from '../seo/useSeo';
 import { Link } from 'react-router-dom';
 import { Award, ShieldCheck, Factory, HeartHandshake, CheckCircle2, ChevronRight, ArrowLeft } from 'lucide-react';
 import { GlassCard } from '../components/GlassCard';
 
 export const AboutUs: React.FC = () => {
+  useSeo({
+    title: 'About ATOMAKK | Calibration Instrument Manufacturer in Chennai',
+    description: 'About ATOMAKK India, Chennai manufacturer of precision calibration and measurement instruments for temperature, pressure, process, flow and data logging applications.',
+    path: '/about',
+    keywords: 'ATOMAKK India, calibration instrument manufacturer Chennai, about ATOMAKK',
+  });
   return (
     <div className="min-h-screen pt-36 md:pt-28 pb-20 bg-slate-50 dark:bg-dark-bg">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 animate-in fade-in duration-300">

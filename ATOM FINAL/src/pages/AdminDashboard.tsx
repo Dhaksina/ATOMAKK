@@ -11,8 +11,16 @@ import { Product, CatalogItem, Category } from '../db/mockData';
 import { GlassCard } from '../components/GlassCard';
 import { uploadFileToSupabase, isSupabaseConfigured } from '../config/supabase';
 import { uploadFileToFirebase } from '../config/firebase';
+import { useSeo } from '../seo/useSeo';
 
 export const AdminDashboard: React.FC = () => {
+  useSeo({
+    title: 'Admin | ATOMAKK',
+    description: 'ATOMAKK admin dashboard.',
+    path: '/admin',
+    noIndex: true,
+  });
+
   const { 
     isAdminLoggedIn, loginAdmin, logoutAdmin, products, categories, 
     quoteRequests, updateQuoteStatus, deleteQuoteRequest,

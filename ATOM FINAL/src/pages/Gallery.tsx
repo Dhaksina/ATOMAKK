@@ -1,8 +1,15 @@
 import React, { useState } from 'react';
+import { useSeo } from '../seo/useSeo';
 import { LayoutGrid, Eye, X, ArrowLeft } from 'lucide-react';
 import { GlassCard } from '../components/GlassCard';
 
 export const Gallery: React.FC = () => {
+  useSeo({
+    title: 'ATOMAKK Calibration Instruments Gallery',
+    description: 'Photos of ATOMAKK calibration instruments, laboratory and manufacturing in Chennai, India.',
+    path: '/gallery',
+    keywords: 'ATOMAKK gallery, calibration instruments photos',
+  });
   const [selectedPhoto, setSelectedPhoto] = useState<any>(null);
 
   const photos = [

@@ -1,8 +1,15 @@
 import React, { useState } from 'react';
+import { useSeo } from '../seo/useSeo';
 import { BookOpen, Calendar, Clock, User, X, ArrowLeft } from 'lucide-react';
 import { GlassCard } from '../components/GlassCard';
 
 export const Blog: React.FC = () => {
+  useSeo({
+    title: 'Calibration Guides & Technical Articles | ATOMAKK',
+    description: 'ATOMAKK technical guides on dry block calibration, pressure calibration, process calibrators, thermal mapping and flow measurement.',
+    path: '/blog',
+    keywords: 'calibration guides, dry block calibrator guide, pressure calibration guide',
+  });
   const [selectedPost, setSelectedPost] = useState<any>(null);
 
   const posts = [
