@@ -62,7 +62,7 @@ export const Support: React.FC = () => {
   const faqs = [
     {
       q: 'How frequently should I recalibrate my ATOMAKK dry block calibrator?',
-      a: 'We recommend standard recalibration every 12 months under normal operation. For high-temperature furnaces (like ATM-1000) operating continuously above 1000°C, a 6-month calibration interval is recommended to adjust for ceramic block drifting.'
+      a: 'We recommend standard recalibration every 12 months under normal operation. For high-temperature furnaces (like ATM-1000) operating continuously at high temperatures near 1000°C, a 6-month calibration interval is recommended to adjust for ceramic block drifting.'
     },
     {
       q: 'Can I order custom-diameter sensor inserts for the ATM-100?',

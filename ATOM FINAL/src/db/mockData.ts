@@ -353,6 +353,7 @@ export const products: Product[] = [
       'High channel count'
     ],
     specs: {
+      'Channels': 'Up to 64 channels',
       'Accuracy': 'High Channel (±0.05% FS)'
     },
     image: 'from-violet-600 to-purple-950',
