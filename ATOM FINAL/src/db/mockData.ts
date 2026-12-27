@@ -14,6 +14,7 @@ export interface Product {
   warranty: string;
   inStock: boolean;
   accuracy: string;
+  price?: string;
 }
 
 export interface Category {
@@ -210,7 +211,7 @@ export const products: Product[] = [
       'TC Types Supported': 'J, K, T, E, R, S, B, N',
       'RTD Support': 'Pt100, Pt500, Pt1000, Cu50, Cu100',
       'Source/Measure Range': 'TC: -200°C to 1800°C; mA: 0 to 24mA; V: 0 to 10V',
-      'Accuracy': '±0.05% of reading',
+      'Accuracy': '±0.02% of reading',
       'Loop Power': '24 VDC ±10%',
       'Battery Life': '15 hours continuous',
       'Dimensions': '190 x 95 x 45 mm',
@@ -221,7 +222,7 @@ export const products: Product[] = [
     datasheetUrl: '/brochures/ATOM-14-Plus_datasheet.pdf',
     warranty: '1 Year Warranty',
     inStock: true,
-    accuracy: 'High Accuracy (±0.05% RDG)'
+    accuracy: 'High Accuracy (±0.02% RDG)'
   },
   {
     id: 'atom-25',
@@ -344,10 +345,10 @@ export const products: Product[] = [
     id: 'dl-40xx',
     name: 'DL-40XX Multi-Channel Temperature Data Logger',
     category: 'logger',
-    shortDescription: 'High-channel count data logger supporting up to 32 sensors.',
-    longDescription: 'High-channel count data logger supporting up to 32 sensors. Key features include up to 32 sensors, multi-channel temperature logging, high channel count.',
+    shortDescription: 'High-channel count data logger supporting up to 64 channels.',
+    longDescription: 'High-channel count data logger supporting up to 64 channels. Key features include up to 64 channels, multi-channel temperature logging, high channel count.',
     features: [
-      'Up to 32 sensors',
+      'Up to 64 channels',
       'Multi-channel temperature logging',
       'High channel count'
     ],
@@ -394,7 +395,7 @@ export const products: Product[] = [
     id: 'dpi-1100-m',
     name: 'ATM-600 M Mini Dry Temperature Calibrator',
     category: 'temperature',
-    shortDescription: 'Ultra-portable dry block calibrator for field use, up to 350°C.',
+    shortDescription: 'Ultra-portable dry block calibrator for field use, 50°C to 600°C.',
     longDescription: 'The ATM-600 M is an ultra-lightweight and compact dry block calibrator engineered specifically for field calibration. Despite its miniature size, it delivers high speed, stability, and ruggedness required for harsh industrial process environments.',
     features: [
       'Ultra-portable mini dry block',
@@ -402,13 +403,11 @@ export const products: Product[] = [
       'Fast heating'
     ],
     specs: {
-      'Temperature Range': '50°C to 350°C',
+      'Temperature Range': '50°C to 600°C',
       'Accuracy': '±0.3°C',
       'Stability': '±0.05°C',
       'Well Depth': '110 mm',
       'Well Diameter': '20 mm',
-      'Heating Time': '50°C to 350°C in 15 mins',
-      'Cooling Time': '350°C to 100°C in 20 mins',
       'Weight': '3.2 kg',
       'Dimensions': '180 x 120 x 220 mm'
     },
@@ -431,13 +430,11 @@ export const products: Product[] = [
       'Industrial use'
     ],
     specs: {
-      'Temperature Range': '300°C to 1200°C',
+      'Temperature Range': '250°C to 1000°C',
       'Accuracy': '±2.0°C',
       'Stability': '±0.2°C',
       'Well Depth': '160 mm',
       'Well Diameter': '32 mm',
-      'Heating Time': 'Ambient to 1200°C in 60 mins',
-      'Cooling Time': '1200°C to 300°C in 90 mins (with air)',
       'Weight': '12.0 kg',
       'Safety': 'Overheat alarm & thermal shield'
     },
@@ -452,15 +449,15 @@ export const products: Product[] = [
     id: 'dpi-2100',
     name: '1000-T Table Top Pressure Comparator',
     category: 'pressure',
-    shortDescription: 'Laboratory table-top comparator for calibrating gauges up to 700 bar.',
+    shortDescription: 'Laboratory table-top comparator for calibrating gauges up to 1000 bar.',
     longDescription: 'The 1000-T is a high-quality table-top pressure comparator engineered for clean laboratory calibration of pressure transmitters, digital gauges, and switches. Equipped with dual ports and a fine adjustment volume controller, it enables exact pressure generation.',
     features: [
       'Table-top pressure comparison',
-      'Gauge calibration to 700 bar',
+      'Gauge calibration to 1000 bar',
       'Laboratory use'
     ],
     specs: {
-      'Pressure Range': '0 to 700 bar (10,000 psi)',
+      'Pressure Range': '0 to 1000 bar',
       'Media': 'Distilled water or Sebacate oil',
       'Fine Adjustment': '0.1 mbar sensitivity',
       'Connections': '2x 1/4" BSP Female (Quick-fit)',
@@ -572,8 +569,8 @@ export const products: Product[] = [
     id: 'standard-weight-box-e1-class-e2-class',
     name: 'STANDARD WEIGHT BOX. E1- CLASS E2- CLASS',
     category: 'mass-weights',
-    shortDescription: 'E1 Complete Set | E2 Complete Set These two photos give the strongest product + professional calibration presentation.',
-    longDescription: 'E1 Complete Set | E2 Complete Set These two photos give the strongest product + professional calibration presentation. Key features include e1 class complete set, e2 class complete set, standard weight box for balance calibration.',
+    shortDescription: 'E1 and E2 class standard weight box sets for balance and mass calibration.',
+    longDescription: 'Standard weight box complete sets in E1 and E2 class for calibration of analytical and precision balances. Key features include E1 class complete set, E2 class complete set, and standard weights for balance calibration.',
     features: [
       'E1 class complete set',
       'E2 class complete set',

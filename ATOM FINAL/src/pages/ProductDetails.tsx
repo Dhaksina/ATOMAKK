@@ -9,6 +9,7 @@ import { useApp } from '../context/AppContext';
 import { GlassCard } from '../components/GlassCard';
 import { generateProductPDF } from '../utils/pdfGenerator';
 import { useSeo, SITE_URL, categoryLabel, productAlt } from '../seo/useSeo';
+import { priceFor } from '../db/prices';
 
 export const ProductDetails: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -298,6 +299,9 @@ export const ProductDetails: React.FC = () => {
               <div className="space-y-2 z-10">
                 <h1 className="text-3xl sm:text-4xl font-black tracking-tight leading-tight">{product.name}</h1>
                 <p className="text-sm text-white/90 max-w-xl leading-relaxed">{product.shortDescription}</p>
+                {(product.price || priceFor(product.id)) && (
+                  <p className="text-xl font-black text-white">{product.price || priceFor(product.id)}</p>
+                )}
                 <div className="pt-2 flex items-center space-x-4 text-xs font-bold text-orange-400">
                   <span className="px-3 py-1 bg-white/10 rounded-lg backdrop-blur-sm border border-white/10 uppercase">
                     {product.accuracy}
