@@ -9,6 +9,7 @@ import { useApp } from '../context/AppContext';
 import { Product } from '../db/mockData';
 import { GlassCard } from '../components/GlassCard';
 import { useSeo, CATEGORY_SEO, productAlt } from '../seo/useSeo';
+import { priceFor } from '../db/prices';
 
 export const Products: React.FC = () => {
   const { 
@@ -473,6 +474,9 @@ export const Products: React.FC = () => {
                         <p className="text-xs text-slate-500 leading-relaxed line-clamp-2">
                           {p.shortDescription}
                         </p>
+                        {(p.price || priceFor(p.id)) && (
+                          <p className="text-sm font-extrabold text-slate-900 dark:text-white">{p.price || priceFor(p.id)}</p>
+                        )}
                         
                         <div className="grid grid-cols-2 gap-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-[10px] text-slate-500 font-semibold">
                           <div className="truncate">Range: {(p.specs && (p.specs['Temperature Range'] || p.specs['Pressure Range'] || p.specs['Source/Measure Range'] || p.specs['Flow Velocity Range'])) || 'N/A'}</div>
