@@ -22,6 +22,7 @@ import { RequestQuote } from './pages/RequestQuote';
 import { DealerNetwork } from './pages/DealerNetwork';
 import { Support } from './pages/Support';
 import { MultifunctionCalibrators } from './pages/MultifunctionCalibrators';
+import { ProcessCalibrators, ThermocoupleCalibrators } from './pages/KeywordCalibrators';
 import { PrivacyPolicy } from './pages/PrivacyPolicy';
 import { TermsAndConditions } from './pages/TermsAndConditions';
 
@@ -84,6 +85,8 @@ const AppContent: React.FC = () => {
           <Route path="/dealer-network" element={<DealerNetwork />} />
           <Route path="/support" element={<Support />} />
           <Route path="/multifunction-calibrators" element={<MultifunctionCalibrators />} />
+          <Route path="/process-calibrators" element={<ProcessCalibrators />} />
+          <Route path="/thermocouple-calibrators" element={<ThermocoupleCalibrators />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="/terms" element={<TermsAndConditions />} />
         </Routes>

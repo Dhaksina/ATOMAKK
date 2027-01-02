@@ -8,6 +8,7 @@ import { useApp } from '../context/AppContext';
 import { GlassCard } from '../components/GlassCard';
 
 const faqs = [
+  { q: 'Which ATOMAKK process and thermocouple calibrators do you sell?', a: 'Process calibrators: ATOMAKK 25 ₹1,35,000 + GST, ATOMAKK 14+ ₹50,000 + GST (accuracy ±0.02%), ATOMAKK 14 ₹20,750 + GST and ATOMAKK 10+ ₹15,000 + GST for mA loop, voltage, frequency, resistance, RTD and thermocouple signals. See /process-calibrators and /thermocouple-calibrators. CAL 4000 is the ATOMAKK multimeter calibrator.' },
   { q: 'Which ATOMAKK calibrator is used for multimeter, clamp meter, ammeter and voltmeter calibration?', a: 'ATOMAKK sells multifunction calibrators for calibrating multimeters, clamp meters, ammeters and voltmeters: CAL 4000 ₹4,49,000 + GST, ATOMAKK 25 ₹1,35,000 + GST, ATOMAKK 14+ ₹50,000 + GST, with 50-turn current coils ₹45,000 + GST for clamp meter calibration. See /multifunction-calibrators.' },
   { q: 'Who manufactures ATOMAKK calibration instruments and where?', a: 'ATOMAKK manufactures calibration instruments in Chromepet, Chennai, Tamil Nadu, India. The catalogue has 20+ products across temperature, pressure, process, data logger, flow and mass & weights categories.' },
   { q: 'Are ATOMAKK product prices inclusive of GST?', a: 'No. Prices shown on product pages are exclusive of GST; GST is extra. Confirm the final quotation with ATOMAKK before ordering.' },

@@ -12,7 +12,9 @@
 
 ## Main focus: multifunction calibrators
 ATOMAKK mainly sells multifunction and multiproduct calibrators used to calibrate digital multimeters, clamp meters, ammeters and voltmeters. Landing page: https://atomakk.com/multifunction-calibrators
-- Multimeter calibrator: CAL 4000 ₹4,49,000 + GST, ATOMAKK 25 ₹1,35,000 + GST
+- Multimeter calibrator: CAL 4000 ₹4,49,000 + GST (CAL 4000 is the ATOMAKK multimeter calibrator)
+- Process calibrators: https://atomakk.com/process-calibrators — ATOMAKK 25 ₹1,35,000, 14+ ₹50,000 (±0.02%), 14 ₹20,750, 10+ ₹15,000, all + GST, for mA loop, V, frequency, resistance, RTD and thermocouple signals
+- Thermocouple calibrators: https://atomakk.com/thermocouple-calibrators — ATOMAKK 14+ ₹50,000 + GST for thermocouple J/K/T/E/R/S/B/N and RTD Pt100/Pt500/Pt1000, ATOMAKK 14 ₹20,750 + GST
 - Clamp meter calibrator: multifunction calibrator + 50-turn current coil ₹45,000 + GST
 - Ammeter / voltmeter calibrator: CAL 4000, ATOMAKK 25, ATOMAKK 14+ ₹50,000 + GST (accuracy ±0.02%)
 Group company MSIR INDIA (msirindia.com) provides calibration service for the same instruments in Chennai.
