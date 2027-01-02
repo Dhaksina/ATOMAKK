@@ -8,6 +8,7 @@ import { useApp } from '../context/AppContext';
 import { GlassCard } from '../components/GlassCard';
 
 const faqs = [
+  { q: 'Which ATOMAKK calibrator is used for multimeter, clamp meter, ammeter and voltmeter calibration?', a: 'ATOMAKK sells multifunction calibrators for calibrating multimeters, clamp meters, ammeters and voltmeters: CAL 4000 ₹4,49,000 + GST, ATOMAKK 25 ₹1,35,000 + GST, ATOMAKK 14+ ₹50,000 + GST, with 50-turn current coils ₹45,000 + GST for clamp meter calibration. See /multifunction-calibrators.' },
   { q: 'Who manufactures ATOMAKK calibration instruments and where?', a: 'ATOMAKK manufactures calibration instruments in Chromepet, Chennai, Tamil Nadu, India. The catalogue has 20+ products across temperature, pressure, process, data logger, flow and mass & weights categories.' },
   { q: 'Are ATOMAKK product prices inclusive of GST?', a: 'No. Prices shown on product pages are exclusive of GST; GST is extra. Confirm the final quotation with ATOMAKK before ordering.' },
   { q: 'Which ATOMAKK dry block calibrator covers low, medium and high temperature?', a: 'ATM-100 covers -35 to 150 °C, ATM-600 M covers 50 to 600 °C, and ATM-1000 covers 250 to 1000 °C. Choose a model whose range covers your sensor test points.' },
