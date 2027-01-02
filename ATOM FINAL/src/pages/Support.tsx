@@ -7,12 +7,39 @@ import {
 import { useApp } from '../context/AppContext';
 import { GlassCard } from '../components/GlassCard';
 
+const faqs = [
+  { q: 'Who manufactures ATOMAKK calibration instruments and where?', a: 'ATOMAKK manufactures calibration instruments in Chromepet, Chennai, Tamil Nadu, India. The catalogue has 20+ products across temperature, pressure, process, data logger, flow and mass & weights categories.' },
+  { q: 'Are ATOMAKK product prices inclusive of GST?', a: 'No. Prices shown on product pages are exclusive of GST; GST is extra. Confirm the final quotation with ATOMAKK before ordering.' },
+  { q: 'Which ATOMAKK dry block calibrator covers low, medium and high temperature?', a: 'ATM-100 covers -35 to 150 °C, ATM-600 M covers 50 to 600 °C, and ATM-1000 covers 250 to 1000 °C. Choose a model whose range covers your sensor test points.' },
+  { q: 'How do I get a quotation from ATOMAKK?', a: 'Use the Request Quote page or contact ATOMAKK on +91 97898 77567 (call/WhatsApp) or atomakkindia@gmail.com with the model and quantity.' },
+    {
+      q: 'How frequently should I recalibrate my ATOMAKK dry block calibrator?',
+      a: 'We recommend standard recalibration every 12 months under normal operation. For high-temperature furnaces (like ATM-1000) operating continuously at high temperature, a 6-month calibration interval is recommended to adjust for ceramic block drifting.'
+    },
+    {
+      q: 'Can I order custom-diameter sensor inserts for the ATM-100?',
+      a: 'Yes, we machine custom brass and aluminum sleeve inserts at our Chennai facility. Simply contact support with your sensor probe diameter (e.g. 4.5mm, 1/4" NPT) and sleeve depth specifications.'
+    },
+    {
+      q: 'What fluid is recommended for the 1000-T Table Top Comparator?',
+      a: 'Depending on the model configuration, you should use either distilled water or sebacate-based calibration oil. Avoid standard mineral oils or tap water, as they can corrode the internal vernier piston threads.'
+    },
+    {
+      q: 'How do I download the Windows analysis software for the DL-20XX Loggers?',
+      a: 'Head to our Downloads page to grab the latest release of the "ATOMAKK ThermLog Suite" setup installer. Connect the data logger to your PC using the included USB-A to USB-C cable to establish link.'
+    }
+  ];
+
 export const Support: React.FC = () => {
   useSeo({
     title: 'Product Support, Warranty & Certificate Verification | ATOMAKK',
     description: 'ATOMAKK product support: warranty registration, calibration certificate verification, manuals and technical help for calibration instruments.',
     path: '/support',
     keywords: 'ATOMAKK support, calibration certificate verification, warranty registration',
+    jsonLd: {
+      '@context': 'https://schema.org', '@type': 'FAQPage',
+      mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
   });
   const { verifyCertificate } = useApp();
 
@@ -59,24 +86,6 @@ export const Support: React.FC = () => {
     setOpenFaq(openFaq === index ? null : index);
   };
 
-  const faqs = [
-    {
-      q: 'How frequently should I recalibrate my ATOMAKK dry block calibrator?',
-      a: 'We recommend standard recalibration every 12 months under normal operation. For high-temperature furnaces (like ATM-1000) operating continuously above 1000°C, a 6-month calibration interval is recommended to adjust for ceramic block drifting.'
-    },
-    {
-      q: 'Can I order custom-diameter sensor inserts for the ATM-100?',
-      a: 'Yes, we machine custom brass and aluminum sleeve inserts at our Chennai facility. Simply contact support with your sensor probe diameter (e.g. 4.5mm, 1/4" NPT) and sleeve depth specifications.'
-    },
-    {
-      q: 'What fluid is recommended for the 1000-T Table Top Comparator?',
-      a: 'Depending on the model configuration, you should use either distilled water or sebacate-based calibration oil. Avoid standard mineral oils or tap water, as they can corrode the internal vernier piston threads.'
-    },
-    {
-      q: 'How do I download the Windows analysis software for the DL-20XX Loggers?',
-      a: 'Head to our Downloads page to grab the latest release of the "ATOMAKK ThermLog Suite" setup installer. Connect the data logger to your PC using the included USB-A to USB-C cable to establish link.'
-    }
-  ];
 
   return (
     <div className="min-h-screen pt-28 pb-20 bg-slate-50 dark:bg-dark-bg">

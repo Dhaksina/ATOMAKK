@@ -188,7 +188,7 @@ export const Home: React.FC = () => {
                   High-Precision Calibration Standards Built Locally
                 </h3>
                 <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
-                  Our catalog offers temperature dry blocks down to -35°C and high-temp chambers up to 1200°C, high-pressure pneumatic/hydraulic pumps up to 1000 bar, multifunction electrical calibrators, temperature logging matrices, and clamp-on ultrasonic meters.
+                  ATOMAKK is a calibration instrument manufacturer in Chromepet, Chennai, India, with 20+ products and 500+ clients. Our catalog offers temperature dry blocks from -35°C to 1000°C, high-pressure pneumatic/hydraulic pumps up to 1000 bar, multifunction electrical calibrators, temperature logging matrices, and clamp-on ultrasonic meters.
                 </p>
               </div>
 

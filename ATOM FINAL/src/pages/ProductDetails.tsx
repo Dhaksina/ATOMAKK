@@ -9,7 +9,7 @@ import { useApp } from '../context/AppContext';
 import { GlassCard } from '../components/GlassCard';
 import { generateProductPDF } from '../utils/pdfGenerator';
 import { useSeo, SITE_URL, categoryLabel, productAlt } from '../seo/useSeo';
-import { priceFor } from '../db/prices';
+import { priceFor, productPriceRange } from '../db/prices';
 
 export const ProductDetails: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -50,8 +50,18 @@ export const ProductDetails: React.FC = () => {
         description: product.shortDescription,
         category: categoryLabel(product.category),
         brand: { '@type': 'Brand', name: 'ATOMAKK' },
-        ...(product.photo ? { image: product.photo.startsWith('http') ? product.photo : `${SITE_URL}${product.photo}` } : {}),
+        ...(product.photo && !product.photo.includes('supabase.co') ? { image: product.photo.startsWith('http') ? product.photo : `${SITE_URL}${product.photo}` } : {}),
         url: `${SITE_URL}/products/${product.id}`,
+        ...(productPriceRange[product.id] ? { offers: productPriceRange[product.id].high ? {
+          '@type': 'AggregateOffer', priceCurrency: 'INR',
+          lowPrice: productPriceRange[product.id].low, highPrice: productPriceRange[product.id].high,
+          availability: product.inStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+          url: `${SITE_URL}/products/${product.id}`,
+        } : {
+          '@type': 'Offer', priceCurrency: 'INR', price: productPriceRange[product.id].low,
+          availability: product.inStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+          url: `${SITE_URL}/products/${product.id}`,
+        } } : {}),
       },
       {
         '@context': 'https://schema.org',
