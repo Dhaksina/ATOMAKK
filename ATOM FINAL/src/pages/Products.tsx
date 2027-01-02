@@ -10,6 +10,8 @@ import { Product } from '../db/mockData';
 import { GlassCard } from '../components/GlassCard';
 import { useSeo, CATEGORY_SEO, productAlt } from '../seo/useSeo';
 import { priceFor } from '../db/prices';
+import { photoFor } from '../db/photos';
+import { rangeFor } from '../db/ranges';
 
 export const Products: React.FC = () => {
   const { 
@@ -197,7 +199,7 @@ export const Products: React.FC = () => {
                   <tr>
                     <td className="p-4 font-bold text-slate-500 bg-slate-50/50 dark:bg-slate-850/20 text-xs uppercase tracking-wider">Range</td>
                     {comparisonList.map(p => {
-                      const range = (p.specs && (p.specs['Temperature Range'] || p.specs['Pressure Range'] || p.specs['Source/Measure Range'] || p.specs['Flow Velocity Range'])) || 'N/A';
+                      const range = rangeFor(p.id) || (p.specs && (p.specs['Temperature Range'] || p.specs['Pressure Range'] || p.specs['Source/Measure Range'] || p.specs['Flow Velocity Range'])) || 'N/A';
                       return <td key={p.id} className="p-4 border-l border-slate-150 dark:border-slate-850 font-medium">{range}</td>;
                     })}
                   </tr>
@@ -442,9 +444,10 @@ export const Products: React.FC = () => {
                           </button>
                         </div>
 
-                        {(p.photo || (p.image && (p.image.startsWith('/') || p.image.startsWith('http')))) && (
+                        {(photoFor(p.id) || p.photo || (p.image && (p.image.startsWith('/') || p.image.startsWith('http')))) && (
                           <img 
-                            src={p.photo || p.image} 
+                            src={photoFor(p.id) || p.photo || p.image}
+                            onError={(e) => { e.currentTarget.style.display = 'none'; }} 
                             alt={productAlt(p.name, p.category)} 
                             className="absolute right-0 bottom-0 h-[85%] max-w-[50%] object-contain pointer-events-none z-10 select-none animate-product-3d" 
                           />
@@ -479,7 +482,7 @@ export const Products: React.FC = () => {
                         )}
                         
                         <div className="grid grid-cols-2 gap-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-[10px] text-slate-500 font-semibold">
-                          <div className="truncate">Range: {(p.specs && (p.specs['Temperature Range'] || p.specs['Pressure Range'] || p.specs['Source/Measure Range'] || p.specs['Flow Velocity Range'])) || 'N/A'}</div>
+                          <div className="truncate">Range: {rangeFor(p.id) || (p.specs && (p.specs['Temperature Range'] || p.specs['Pressure Range'] || p.specs['Source/Measure Range'] || p.specs['Flow Velocity Range'])) || 'N/A'}</div>
                           <div className="truncate text-right">Accuracy: {(p.specs && p.specs['Accuracy']) || 'High'}</div>
                         </div>
                       </div>

@@ -10,6 +10,8 @@ import { GlassCard } from '../components/GlassCard';
 import { generateProductPDF } from '../utils/pdfGenerator';
 import { useSeo, SITE_URL, categoryLabel, productAlt } from '../seo/useSeo';
 import { priceFor, productPriceRange } from '../db/prices';
+import { photoFor } from '../db/photos';
+import { withConfirmedRange } from '../db/ranges';
 
 export const ProductDetails: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -50,7 +52,7 @@ export const ProductDetails: React.FC = () => {
         description: product.shortDescription,
         category: categoryLabel(product.category),
         brand: { '@type': 'Brand', name: 'ATOMAKK' },
-        ...(product.photo && !product.photo.includes('supabase.co') ? { image: product.photo.startsWith('http') ? product.photo : `${SITE_URL}${product.photo}` } : {}),
+        ...(photoFor(product.id) ? { image: `${SITE_URL}${photoFor(product.id)}` } : product.photo && !product.photo.includes('supabase.co') ? { image: product.photo.startsWith('http') ? product.photo : `${SITE_URL}${product.photo}` } : {}),
         url: `${SITE_URL}/products/${product.id}`,
         ...(productPriceRange[product.id] ? { offers: productPriceRange[product.id].high ? {
           '@type': 'AggregateOffer', priceCurrency: 'INR',
@@ -248,7 +250,7 @@ export const ProductDetails: React.FC = () => {
     }
 
     if (product?.specs && Object.keys(product.specs).length > 0) {
-      return product.specs;
+      return withConfirmedRange(product.id, product.specs);
     }
     return {
       'Product Type': 'Precision Testing Equipment',
@@ -298,9 +300,10 @@ export const ProductDetails: React.FC = () => {
                 </button>
               </div>
 
-              {(product.photo || (product.image && (product.image.startsWith('/') || product.image.startsWith('http')))) && (
+              {(photoFor(product.id) || product.photo || (product.image && (product.image.startsWith('/') || product.image.startsWith('http')))) && (
                 <img 
-                  src={product.photo || product.image} 
+                  src={photoFor(product.id) || product.photo || product.image}
+                  onError={(e) => { e.currentTarget.style.display = 'none'; }} 
                   alt={productAlt(product.name, product.category)} 
                   className="absolute right-4 bottom-4 h-[75%] max-w-[50%] object-contain pointer-events-none z-10 select-none animate-product-3d" 
                 />
@@ -543,7 +546,7 @@ export const ProductDetails: React.FC = () => {
         </div>
 
         {/* Physical Instrument Photo Section */}
-        {product.photo && (
+        {(photoFor(product.id) || product.photo) && (
           <div className="space-y-6 pt-10 border-t border-slate-200 dark:border-slate-800">
             <h3 className="font-extrabold text-xl text-slate-900 dark:text-white">Physical Design & Interface</h3>
             
@@ -588,7 +591,7 @@ export const ProductDetails: React.FC = () => {
                     </div>
                   ) : (
                     <img 
-                      src={product.photo} 
+                      src={photoFor(product.id) || product.photo} 
                       alt={`${productAlt(product.name, product.category)} - physical details`} 
                       onError={() => setPhotoError(true)}
                       className="w-full h-full object-contain pointer-events-none select-none animate-product-3d filter drop-shadow-[0_15px_30px_rgba(0,0,0,0.35)]" 
@@ -612,9 +615,9 @@ export const ProductDetails: React.FC = () => {
                     <div className={`w-full h-32 rounded-xl bg-gradient-to-br ${p.image.startsWith('/') ? 'from-blue-950 to-slate-900' : p.image} p-4 flex flex-col justify-between text-white shadow-inner relative overflow-hidden`}>
                       <span className="text-[8px] font-bold uppercase tracking-widest bg-black/40 px-2 py-0.5 rounded-full self-start relative z-10">{p.category}</span>
                       
-                      {p.image.startsWith('/') && (
+                      {(photoFor(p.id) || p.image.startsWith('/')) && (
                         <img 
-                          src={p.image} 
+                          src={photoFor(p.id) || p.image} 
                           alt={productAlt(p.name, p.category)} 
                           className="absolute right-0 bottom-0 h-[85%] w-auto object-contain pointer-events-none z-0 select-none animate-product-3d" 
                         />

@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { GlassCard } from '../components/GlassCard';
+import { photoFor } from '../db/photos';
 import { Logo3D } from '../components/Logo3D';
 import { CreativeLogoShowcase } from '../components/CreativeLogoShowcase';
 
@@ -388,9 +389,9 @@ export const Home: React.FC = () => {
                       {p.category}
                     </span>
                     
-                    {p.image.startsWith('/') && (
+                    {(photoFor(p.id) || p.image.startsWith('/')) && (
                       <img 
-                        src={p.image} 
+                        src={photoFor(p.id) || p.image} 
                         alt={productAlt(p.name, p.category)} 
                         className="absolute right-0 bottom-0 h-[85%] w-auto object-contain pointer-events-none z-0 select-none animate-product-3d" 
                       />

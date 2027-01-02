@@ -144,7 +144,7 @@ export const products: Product[] = [
       'Accuracy': 'High Accuracy'
     },
     image: 'from-orange-500 to-amber-900',
-    photo: 'https://qctmmdczczptgqqsdhhq.supabase.co/storage/v1/object/public/atom-catalog/images/1787742648261_ChatGPT_Image_Aug_26__2026__04_40_07_PM.png',
+    photo: '/images/products/50-turns-current-coil.png',
     datasheetUrl: '',
     warranty: '1 Year Warranty',
     inStock: true,
@@ -166,7 +166,7 @@ export const products: Product[] = [
       'Accuracy': '50 Turns, 20 A/1000 A'
     },
     image: 'from-orange-500 to-amber-900',
-    photo: 'https://qctmmdczczptgqqsdhhq.supabase.co/storage/v1/object/public/atom-catalog/images/1785941282464_50-turns-current-coil.png',
+    photo: '/images/products/50-turns-current-coil.png',
     datasheetUrl: '',
     warranty: '1 Year Warranty',
     inStock: true,
@@ -190,7 +190,7 @@ export const products: Product[] = [
       'Accuracy': 'Stability (±0.2°C)'
     },
     image: 'from-orange-600 to-red-950',
-    photo: 'https://qctmmdczczptgqqsdhhq.supabase.co/storage/v1/object/public/atom-catalog/images/1785941251432_dpi-1100-m.png',
+    photo: '/images/products/dpi-1100-m.png',
     datasheetUrl: '',
     warranty: '1 Year Warranty',
     inStock: true,
@@ -218,7 +218,7 @@ export const products: Product[] = [
       'Weight': '450 g'
     },
     image: 'from-orange-500 to-amber-900',
-    photo: 'https://qctmmdczczptgqqsdhhq.supabase.co/storage/v1/object/public/atom-catalog/images/1785941268435_atom-14-plus.png',
+    photo: '/images/products/atom-14-plus.png',
     datasheetUrl: '/brochures/ATOM-14-Plus_datasheet.pdf',
     warranty: '1 Year Warranty',
     inStock: true,
@@ -245,7 +245,7 @@ export const products: Product[] = [
       'Bumper Material': 'Drop-resistant ABS and silicone'
     },
     image: 'from-yellow-500 to-amber-800',
-    photo: 'https://qctmmdczczptgqqsdhhq.supabase.co/storage/v1/object/public/atom-catalog/images/1785941274015_atom-25.png',
+    photo: '/images/products/atom-25.png',
     datasheetUrl: '/brochures/ATOM-25_datasheet.pdf',
     warranty: '1 Year Warranty',
     inStock: true,
@@ -266,7 +266,7 @@ export const products: Product[] = [
       'Accuracy': 'High Accuracy'
     },
     image: 'from-orange-500 to-amber-900',
-    photo: 'https://qctmmdczczptgqqsdhhq.supabase.co/storage/v1/object/public/atom-catalog/images/1787742410095_ChatGPT_Image_Aug_26__2026__04_36_40_PM.png',
+    photo: '/images/products/atomakk-14.svg',
     datasheetUrl: '',
     warranty: '1 Year Warranty',
     inStock: true,
@@ -293,7 +293,7 @@ export const products: Product[] = [
       'Certification': 'ISO 17025 accredited certificate included'
     },
     image: 'from-orange-600 to-red-900',
-    photo: 'https://qctmmdczczptgqqsdhhq.supabase.co/storage/v1/object/public/atom-catalog/images/1785941278467_cal-4000.png',
+    photo: '/images/products/cal-4000.png',
     datasheetUrl: '/brochures/CAL-4000_datasheet.pdf',
     warranty: '1 Year Warranty',
     inStock: true,
@@ -314,7 +314,7 @@ export const products: Product[] = [
       'Accuracy': 'Logger Std (±0.5°C)'
     },
     image: 'from-violet-600 to-purple-950',
-    photo: 'https://qctmmdczczptgqqsdhhq.supabase.co/storage/v1/object/public/atom-catalog/images/1785941287569_dl-20xx.png',
+    photo: '/images/products/dl-20xx.png',
     datasheetUrl: '',
     warranty: '1 Year Warranty',
     inStock: true,
@@ -335,7 +335,7 @@ export const products: Product[] = [
       'Accuracy': 'Wireless Telemetry (±0.3°C)'
     },
     image: 'from-violet-600 to-purple-950',
-    photo: 'https://qctmmdczczptgqqsdhhq.supabase.co/storage/v1/object/public/atom-catalog/images/1785941292061_dl-20xx-r.png',
+    photo: '/images/products/dl-20xx-r.png',
     datasheetUrl: '',
     warranty: '1 Year Warranty',
     inStock: true,
@@ -353,10 +353,11 @@ export const products: Product[] = [
       'High channel count'
     ],
     specs: {
+      'Channels': 'Up to 64 channels',
       'Accuracy': 'High Channel (±0.05% FS)'
     },
     image: 'from-violet-600 to-purple-950',
-    photo: 'https://qctmmdczczptgqqsdhhq.supabase.co/storage/v1/object/public/atom-catalog/images/1785941296779_dl-40xx.png',
+    photo: '/images/products/dl-40xx.png',
     datasheetUrl: '',
     warranty: '1 Year Warranty',
     inStock: true,
@@ -385,7 +386,7 @@ export const products: Product[] = [
       'Power Supply': '230 VAC, 50 Hz'
     },
     image: 'from-blue-600 to-indigo-900',
-    photo: 'https://qctmmdczczptgqqsdhhq.supabase.co/storage/v1/object/public/atom-catalog/images/1785941237184_dpi-1000-m.png',
+    photo: '/images/products/dpi-1000-m.png',
     datasheetUrl: '/brochures/DPI-1000-M_datasheet.pdf',
     warranty: '1 Year Warranty',
     inStock: true,
@@ -412,7 +413,7 @@ export const products: Product[] = [
       'Dimensions': '180 x 120 x 220 mm'
     },
     image: 'from-indigo-600 to-purple-900',
-    photo: 'https://qctmmdczczptgqqsdhhq.supabase.co/storage/v1/object/public/atom-catalog/images/1785941242440_dpi-1100-m.png',
+    photo: '/images/products/dpi-1100-m.png',
     datasheetUrl: '/brochures/DPI-1100-M_datasheet.pdf',
     warranty: '1 Year Warranty',
     inStock: true,
@@ -439,7 +440,7 @@ export const products: Product[] = [
       'Safety': 'Overheat alarm & thermal shield'
     },
     image: 'from-orange-600 to-red-950',
-    photo: 'https://qctmmdczczptgqqsdhhq.supabase.co/storage/v1/object/public/atom-catalog/images/1785941247528_dpi-1200.png',
+    photo: '/images/products/dpi-1200.png',
     datasheetUrl: '/brochures/DPI-1200_datasheet.pdf',
     warranty: '1 Year Warranty',
     inStock: true,
@@ -466,7 +467,7 @@ export const products: Product[] = [
       'Materials': 'Stainless Steel / Aluminum'
     },
     image: 'from-cyan-600 to-blue-900',
-    photo: 'https://qctmmdczczptgqqsdhhq.supabase.co/storage/v1/object/public/atom-catalog/images/1785941256089_dpi-2100.png',
+    photo: '/images/products/dpi-2100.png',
     datasheetUrl: '/brochures/DPI-2100_datasheet.pdf',
     warranty: '1 Year Warranty',
     inStock: true,
@@ -492,7 +493,7 @@ export const products: Product[] = [
       'Dimensions': '240 x 140 x 80 mm'
     },
     image: 'from-teal-600 to-emerald-900',
-    photo: 'https://qctmmdczczptgqqsdhhq.supabase.co/storage/v1/object/public/atom-catalog/images/1785941260713_dpi-2200-a.png',
+    photo: '/images/products/dpi-2200-a.png',
     datasheetUrl: '/brochures/DPI-2200-A_datasheet.pdf',
     warranty: '1 Year Warranty',
     inStock: true,
@@ -518,7 +519,7 @@ export const products: Product[] = [
       'Material': 'Stainless steel & anodized aluminum'
     },
     image: 'from-emerald-700 to-sky-950',
-    photo: 'https://qctmmdczczptgqqsdhhq.supabase.co/storage/v1/object/public/atom-catalog/images/1785941264528_dpi-2300.png',
+    photo: '/images/products/dpi-2300.png',
     datasheetUrl: '/brochures/DPI-2300_datasheet.pdf',
     warranty: '1 Year Warranty',
     inStock: true,
@@ -539,7 +540,7 @@ export const products: Product[] = [
       'Accuracy': 'High Accuracy'
     },
     image: 'from-cyan-600 to-blue-900',
-    photo: 'https://qctmmdczczptgqqsdhhq.supabase.co/storage/v1/object/public/atom-catalog/images/1787741131310_ChatGPT_Image_Aug_26__2026__04_04_07_PM.png',
+    photo: '/images/products/portable-pressure-comparator-1000-p.svg',
     datasheetUrl: '',
     warranty: '1 Year Warranty',
     inStock: true,
@@ -559,7 +560,7 @@ export const products: Product[] = [
       'Accuracy': 'High Accuracy'
     },
     image: 'from-orange-600 to-red-950',
-    photo: 'https://qctmmdczczptgqqsdhhq.supabase.co/storage/v1/object/public/atom-catalog/images/1787741592176_ChatGPT_Image_Aug_26__2026__04_22_50_PM.png',
+    photo: '/images/products/atomakk-10-plus.svg',
     datasheetUrl: '',
     warranty: '1 Year Warranty',
     inStock: true,
@@ -580,7 +581,7 @@ export const products: Product[] = [
       'Accuracy': 'High Accuracy'
     },
     image: 'from-blue-500 to-teal-850',
-    photo: 'https://qctmmdczczptgqqsdhhq.supabase.co/storage/v1/object/public/atom-catalog/images/1787741736123_ChatGPT_Image_Aug_26__2026__04_25_24_PM.png',
+    photo: '/images/products/standard-weight-box.svg',
     datasheetUrl: '',
     warranty: '1 Year Warranty',
     inStock: true,
@@ -607,7 +608,7 @@ export const products: Product[] = [
       'Transducer Temp': 'Standard: -30°C to 90°C; High-temp option up to 160°C'
     },
     image: 'from-blue-500 to-teal-850',
-    photo: 'https://qctmmdczczptgqqsdhhq.supabase.co/storage/v1/object/public/atom-catalog/images/1785941301492_ultrasonic-flow-meter.png',
+    photo: '/images/products/ultrasonic-flow-meter.png',
     datasheetUrl: '/brochures/Ultrasonic-Flow-Meter_datasheet.pdf',
     warranty: '1 Year Warranty',
     inStock: true,
