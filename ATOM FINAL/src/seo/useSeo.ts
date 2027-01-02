@@ -49,11 +49,11 @@ export const CATEGORY_SEO: Record<string, { title: string; description: string; 
       'pressure comparator manufacturer India, hydraulic pressure calibration pump, pneumatic pressure calibration pump supplier, pressure gauge calibrator supplier India',
   },
   process: {
-    title: 'Multifunction Process Calibrator Manufacturer in India | ATOMAKK',
+    title: 'Multifunction Calibrator Manufacturer India | Multimeter & Clamp Meter Calibrator | ATOMAKK',
     description:
       'ATOMAKK multifunction and multiproduct process calibrators manufactured in Chennai, India for thermocouple, RTD, mA loop and electrical signal calibration. Request a quote.',
     keywords:
-      'multifunction process calibrator manufacturer India, multiproduct calibrator supplier, universal thermocouple RTD calibrator, mA loop calibrator',
+      'multifunction calibrator manufacturer India, multimeter calibrator, clamp meter calibrator, ammeter calibrator, voltmeter calibrator, multiproduct calibrator price India, current coil',
   },
   logger: {
     title: 'Multi-Channel Temperature Data Logger for Thermal Mapping | ATOMAKK',

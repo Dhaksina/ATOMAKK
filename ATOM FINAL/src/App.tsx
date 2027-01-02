@@ -21,6 +21,7 @@ import { Careers } from './pages/Careers';
 import { RequestQuote } from './pages/RequestQuote';
 import { DealerNetwork } from './pages/DealerNetwork';
 import { Support } from './pages/Support';
+import { MultifunctionCalibrators } from './pages/MultifunctionCalibrators';
 import { PrivacyPolicy } from './pages/PrivacyPolicy';
 import { TermsAndConditions } from './pages/TermsAndConditions';
 
@@ -82,6 +83,7 @@ const AppContent: React.FC = () => {
           <Route path="/request-quote" element={<RequestQuote />} />
           <Route path="/dealer-network" element={<DealerNetwork />} />
           <Route path="/support" element={<Support />} />
+          <Route path="/multifunction-calibrators" element={<MultifunctionCalibrators />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="/terms" element={<TermsAndConditions />} />
         </Routes>
