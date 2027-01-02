@@ -15,9 +15,9 @@ export const Blog: React.FC = () => {
   const posts = [
     {
       id: 'ceramic-drift',
-      title: 'Addressing Thermal Drift in Dry Blocks above 1000°C',
+      title: 'Addressing Thermal Drift in High-Temperature Dry Blocks',
       excerpt: 'At extreme high temperatures, ceramic blocks display minute thermal drift. Learn how dual-zone heating controls minimize calibration uncertainty.',
-      content: 'Calibration of high-temperature thermocouples (such as Type R, S, and B) requires dry block systems operating from 300°C up to 1200°C. In this range, conventional metal blocks degrade rapidly due to oxidation. ATOMAKK India employs advanced high-purity ceramic wells. However, ceramic blocks exhibit higher thermal resistance. To counteract temperature gradients, our ATM-1000 utilizes a dual-zone PID feedback loop. An independent heater at the bottom of the well matches the temperature at the top zone, reducing measurement uncertainty to ±0.2°C at extreme heats.',
+      content: 'Calibration of high-temperature thermocouples (such as Type R, S, and B) requires dry block systems operating from 250°C up to 1000°C. In this range, conventional metal blocks degrade rapidly due to oxidation. ATOMAKK India employs advanced high-purity ceramic wells. However, ceramic blocks exhibit higher thermal resistance. To counteract temperature gradients, our ATM-1000 utilizes a dual-zone PID feedback loop. An independent heater at the bottom of the well matches the temperature at the top zone, reducing measurement uncertainty to ±0.2°C at extreme heats.',
       date: 'June 18, 2026',
       readTime: '6 min read',
       author: 'Dr. Ramesh Mehta (NABL Metrology Head)'

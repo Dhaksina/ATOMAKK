@@ -35,11 +35,11 @@ export const productAlt = (name: string, categoryId: string): string =>
 /** Keyword-led SEO per product category (see atomakk-seo-keyword-map.md). */
 export const CATEGORY_SEO: Record<string, { title: string; description: string; keywords: string }> = {
   temperature: {
-    title: 'Dry Block Calibrator Manufacturer in India (-35°C to 1200°C) | ATOMAKK',
+    title: 'Dry Block Calibrator Manufacturer in India (-35°C to 1000°C) | ATOMAKK',
     description:
-      'ATOMAKK dry block temperature calibrators manufactured in Chennai, India — low, mini and high temperature models from -35°C to 1200°C for RTD and thermocouple calibration. Request a quote.',
+      'ATOMAKK dry block temperature calibrators manufactured in Chennai, India — low, mini and high temperature models from -35°C to 1000°C for RTD and thermocouple calibration. Request a quote.',
     keywords:
-      'dry block calibrator manufacturer India, temperature calibrator supplier Chennai, low temperature dry block calibrator, high temperature dry block calibrator 1200°C, thermocouple calibrator, RTD calibrator',
+      'dry block calibrator manufacturer India, temperature calibrator supplier Chennai, low temperature dry block calibrator, high temperature dry block calibrator 1000°C, thermocouple calibrator, RTD calibrator',
   },
   pressure: {
     title: 'Pressure Comparator & Hydraulic Calibration Pump up to 1000 Bar | ATOMAKK',
